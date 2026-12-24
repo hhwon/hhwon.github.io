@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom"><title>PSTUDIO</title><id>https://pstudio.me/</id><link href="https://pstudio.me/atom.xml" rel="self"/><link href="https://pstudio.me/"/><author><name>huangwang</name></author><updated>2026-12-23T16:00:00.000Z</updated><entry><title>使用 Dot 组织 Codex 的项目工作流</title><link href="https://pstudio.me/2026/12/dot-codex-workflow/"/><id>https://pstudio.me/2026/12/dot-codex-workflow/</id><published>2026-12-23T16:00:00.000Z</published><updated>2026-12-23T16:00:00.000Z</updated><summary>以个人博客为例，记录 Dot 与 Codex 的任务组织、验收和发布流程。</summary><content type="html">&lt;p&gt;最近在考虑一个问题：如果同时使用 Dot、Codex、Antigravity 等工具，如何减少在不同 Agent 之间切换以及管理任务所消耗的时间？&lt;/p&gt;
-&lt;p&gt;我今天以自己的博客为例，尝试让 Dot 管理项目，Codex 负责具体开发。我主要通过手机确定方向和审核关键变动，涉及账户及密钥的操作由我本人在可信的环境中完成。目前使用的是 Dot、Codex 和 GitHub，Antigravity 暂未接入。&lt;/p&gt;
+&lt;p&gt;我以自己的博客为例，尝试让 Dot 管理项目，Codex 负责具体开发。我主要通过手机确定方向和审核关键变动，涉及账户及密钥的操作由我本人在可信的环境中完成。目前使用的是 Dot、Codex 和 GitHub，Antigravity 暂未接入。&lt;/p&gt;
 &lt;h2 id="1-工具的分工及配置"&gt;1. 工具的分工及配置&lt;/h2&gt;
 &lt;p&gt;在直接使用 Codex 时，提出需求、安排开发顺序、跟踪进度以及检查测试结果等工作通常由我完成。引入 Dot 后，我希望将其中大部分协调工作交给 Dot。&lt;/p&gt;
 &lt;p&gt;角色与依赖关系&lt;/p&gt;
@@ -8,7 +8,7 @@
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Dot&lt;/strong&gt;：作为项目的 PM，负责把我的需求拆分成工程任务，调度 Codex，跟踪进度并依据实际结果验收。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Codex&lt;/strong&gt;：作为工程执行者，在工作区内修改源码、运行测试及提交代码。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;GitHub&lt;/strong&gt;：保存源码、版本、PR 和 CI 记录，为任务状态提供可核查的依据。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;GitHub&lt;/strong&gt;：Issues 保存任务、状态和验收证据，Projects 提供统一看板，PR 和 CI 记录具体改动和检查结果。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;我&lt;/strong&gt;：决定总体方向、质量要求，审核涉及架构、权限及生产环境的关键变动。&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;首先需要解决的是工具的连接问题。我的做法是在 Dot 中连接指定的 GitHub 仓库，再让 Dot 创建一个独立的 Codex 工作任务，测试该任务是否能够实际检出源码及完成构建。&lt;/p&gt;
@@ -24,9 +24,9 @@
 执行者：Codex
 
 先验证仓库及执行环境的访问权限，建立可构建的基线。
-将需求拆分为工程任务，尽量沿用已建立的 Codex 任务。
+先查找已有 Issue。每项独立任务只建一张工单，交接时沿用原编号。
 每项任务指定修改范围、交付物及验收条件。
-跟踪任务，检查代码差异、CI 和实际运行结果。
+把 PR 和测试结果回链到工单，核对代码差异、CI 和实际运行结果。
 已有权限内的可逆问题由你推进，不必逐项询问。
 
 架构改变、权限或凭据调整、合并、正式发布需要我审批。
@@ -76,14 +76,27 @@
 访问受阻或证据不足时，说明具体原因。
 &lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;在工程执行结束后，Dot 需要检查实际的交付物。对于代码开发，主要包括差异、测试结果以及对应的 CI；如果是网站，还需要实际访问页面进行检查。&lt;/p&gt;
-&lt;p&gt;一个项目可以维护简单的任务表，记录任务编号、执行状态、源码版本、交付链接及未解决问题。任务失败时，保留错误及相关证据，重新组织诊断任务，而不是直接重复执行。&lt;/p&gt;
+&lt;h3 id="从聊天记录到一张工单"&gt;从聊天记录到一张工单&lt;/h3&gt;
+&lt;p&gt;以更新这篇文章为例。我可以让 Dot 拆分任务，也可以直接交给 Codex 或其他 Agent。换一个执行者时，我只需要给出同一个 Issue 的链接。接手的人先看任务范围、当前版本和未解决的问题，完成后把 PR、构建记录和预览回链到原工单。测试失败也记在这里，留下复现条件和具体错误，便于继续诊断。&lt;/p&gt;
+&lt;p&gt;我把 GitHub 作为唯一的日常工作入口。GitHub Projects 的私有看板按状态分为五列。Backlog 存放候选事项，Todo 表示已经安排，In progress 表示正在处理，In review 等待核验交付物，Done 表示约定范围已经完成。&lt;/p&gt;
+&lt;h3 id="一次状态更新如何反映到看板"&gt;一次状态更新如何反映到看板&lt;/h3&gt;
+&lt;p&gt;看板初始化时，由 Dot 在我授权的网页会话中一次性配置状态同步。当前授权无法直接管理 ProjectV2，但可以通过官方 Issues REST API 读写工单的规划状态。日常协作因此不依赖浏览器操作。下面是一次实际操作的等价示例，仓库名和编号用占位符表示。&lt;/p&gt;
+&lt;pre class="language-sh" data-language="sh"&gt;&lt;code class="language-sh"&gt;&lt;span class="token assign-left variable"&gt;issue&lt;/span&gt;&lt;span class="token operator"&gt;=&lt;/span&gt;&lt;span class="token string"&gt;"repos/OWNER/REPO/issues/NUMBER"&lt;/span&gt;
+gh api &lt;span class="token parameter variable"&gt;-X&lt;/span&gt; PATCH &lt;span class="token string"&gt;"&lt;span class="token variable"&gt;$issue&lt;/span&gt;"&lt;/span&gt; &lt;span class="token parameter variable"&gt;-f&lt;/span&gt; &lt;span class="token assign-left variable"&gt;status&lt;/span&gt;&lt;span class="token operator"&gt;=&lt;/span&gt;&lt;span class="token string"&gt;"In review"&lt;/span&gt;
+gh api &lt;span class="token string"&gt;"&lt;span class="token variable"&gt;$issue&lt;/span&gt;"&lt;/span&gt; &lt;span class="token parameter variable"&gt;--jq&lt;/span&gt; &lt;span class="token string"&gt;'[.state, .status.name]'&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;读回结果是 &lt;code&gt;["open","In review"]&lt;/code&gt;。工单仍然打开，看板上的卡片已经从 In progress 自动移到了 In review。这两个结果需要分开核对。尤其要注意，移动已有卡片和收录新工单是两个功能。我还配置了 Auto-add，只收录这个仓库的 Issue。更新文章的工单已经创建，但尚未独立确认它是否自动入板。&lt;/p&gt;
+&lt;h3 id="哪些事情需要我看"&gt;哪些事情需要我看&lt;/h3&gt;
+&lt;p&gt;有些任务还在开发中，却已经需要我决定是否调整权限。此时保留原来的进度，加上 &lt;code&gt;needs-user&lt;/code&gt; 标签，就能在单独的待决策视图中找到它。工单里写清问题、风险、证据和需要我做的选择，解决后撤掉标签。&lt;/p&gt;
+&lt;p&gt;我可以随时查看看板，也可以按早、中、晚的习惯集中处理。只有遇到真正的决策或阻塞才需要提醒，不必每天推送三次进度。&lt;/p&gt;
+&lt;p&gt;我还试过把决策事项放进 Apple Reminders。前台曾成功创建一个列表，随后创建和读取列表都遇到应用配置限制。随后我完成了所需列表，但 Dot 仍未能验证稳定读写和后台同步，因此暂停。所有任务和审批记录仍以 GitHub 为准。&lt;/p&gt;
 &lt;h2 id="4-开发审批和发布"&gt;4. 开发、审批和发布&lt;/h2&gt;
 &lt;p&gt;自动化程度越高，开发与生产之间的隔离越重要。我这次在修改博客之前，先将原来推送即发布的工作流改为构建与发布分离的方式。&lt;/p&gt;
 &lt;p&gt;任务流及审批边界&lt;/p&gt;
-&lt;p&gt;图 2　任务流及审批边界&lt;/p&gt;
+&lt;p&gt;图 2　同一张工单记录开发进度，合并和发布分别审批&lt;/p&gt;
 &lt;p&gt;日常开发在独立分支完成，提交后自动构建及测试。Dot 检查 PR 的变更和 CI 结果，验收通过后再申请合并。合并与上线分开审批，即使代码已经进入主分支，也不会自动发布。&lt;/p&gt;
 &lt;p&gt;正式发布前还需要核验待发布的源码版本、目标仓库当前版本及构建产物的校验值。这样可以避免审核后代码又发生变化，或者同时存在多次发布操作时覆盖其他人的修改。&lt;/p&gt;
-&lt;p&gt;我通过手机处理方向和审批即可；遇到涉及账户、权限或密钥的问题，仍需本人完成相应的授权或配置。连接仓库时只选择项目需要的仓库，不需要把所有仓库都交给 Agent。&lt;/p&gt;
+&lt;p&gt;关键合并、公开发布和涉及安全的变更都需要我明确批准。移动卡片、移除标签或勾选任务都不代表授权。账户、权限和密钥配置由我本人在可信环境中完成。&lt;/p&gt;
 &lt;h2 id="5-博客迁移的实际结果"&gt;5. 博客迁移的实际结果&lt;/h2&gt;
 &lt;p&gt;这次选择了 Astro 来替换原来的 Hexo。先由 Codex 做架构审计及视觉原型，我确认风格后再进入迁移阶段。迁移后的 28 篇文章、74 个历史 HTML 路径及 52 个历史锚点均通过检查，新增、编辑和草稿排除等日常写作操作也进行了验证。&lt;/p&gt;
 &lt;p&gt;在此前的隔离测试中，页面耗时的中位数如下（ms）：&lt;/p&gt;
@@ -116,7 +129,7 @@
 &lt;p&gt;这些是隔离条件下的测试数据，不是线上性能测试。部分桌面端首次内容绘制指标没有改善。&lt;/p&gt;
 &lt;p&gt;发布阶段遇到过 SSH 认证失败。停止发布后，Dot 安排了独立的只读诊断任务，发现 GitHub Actions 使用的仍是旧 RSA 密钥。我在自己的 Linux 服务器上完成密钥配置，待新的 Ed25519 密钥通过只读验证后，再批准发布。&lt;/p&gt;
 &lt;p&gt;发布结果的三层证据&lt;/p&gt;
-&lt;p&gt;图 3　本次发布的实际证据&lt;/p&gt;
+&lt;p&gt;图 3　博客迁移首次上线的三项核验记录，可作为工单的验收依据&lt;/p&gt;
 &lt;p&gt;发布结果可分别通过&lt;a href="https://github.com/hhwon/hhwon.github.io/commit/e4945b6cabeee19f04a7d11a4284fbb16cef6b41"&gt;公开产物提交&lt;/a&gt;、&lt;a href="https://github.com/hhwon/hhwon.github.io/actions/runs/51561091202"&gt;对应的 Pages 运行&lt;/a&gt;和&lt;a href="https://pstudio.me/2021/03/queue/"&gt;实际线上文章&lt;/a&gt;核查。代表性的历史路径、归档、Atom 等均返回 HTTP 200，线上内容与审核产物进行了对照。&lt;/p&gt;
 &lt;p&gt;这个项目的价值在于，我只需要持续给出方向和关键决策，而无需直接管理 Codex 的每一次操作。接下来准备在其他软件项目中继续尝试这一方式，根据不同项目的测试方法及权限要求调整流程。&lt;/p&gt;</content></entry><entry><title>Python中的消息队列工具</title><link href="https://pstudio.me/2021/03/queue/"/><id>https://pstudio.me/2021/03/queue/</id><published>2021-03-23T16:59:16.000Z</published><updated>2021-03-23T16:59:16.000Z</updated><summary>something in research</summary><content type="html">&lt;h3 id="场景"&gt;场景&lt;/h3&gt;
 &lt;ul&gt;
