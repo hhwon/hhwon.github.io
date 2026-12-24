@@ -1,4 +1,124 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom"><title>PSTUDIO</title><id>https://pstudio.me/</id><link href="https://pstudio.me/atom.xml" rel="self"/><link href="https://pstudio.me/"/><author><name>huangwang</name></author><updated>2021-03-23T16:59:16.000Z</updated><entry><title>Python中的消息队列工具</title><link href="https://pstudio.me/2021/03/queue/"/><id>https://pstudio.me/2021/03/queue/</id><published>2021-03-23T16:59:16.000Z</published><updated>2021-03-23T16:59:16.000Z</updated><summary>something in research</summary><content type="html">&lt;h3 id="场景"&gt;场景&lt;/h3&gt;
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom"><title>PSTUDIO</title><id>https://pstudio.me/</id><link href="https://pstudio.me/atom.xml" rel="self"/><link href="https://pstudio.me/"/><author><name>huangwang</name></author><updated>2026-12-23T16:00:00.000Z</updated><entry><title>使用 Dot 组织 Codex 的项目工作流</title><link href="https://pstudio.me/2026/12/dot-codex-workflow/"/><id>https://pstudio.me/2026/12/dot-codex-workflow/</id><published>2026-12-23T16:00:00.000Z</published><updated>2026-12-23T16:00:00.000Z</updated><summary>以个人博客为例，记录 Dot 与 Codex 的任务组织、验收和发布流程。</summary><content type="html">&lt;p&gt;最近在考虑一个问题：如果同时使用 Dot、Codex、Antigravity 等工具，如何减少在不同 Agent 之间切换以及管理任务所消耗的时间？&lt;/p&gt;
+&lt;p&gt;我今天以自己的博客为例，尝试让 Dot 管理项目，Codex 负责具体开发。我主要通过手机确定方向和审核关键变动，涉及账户及密钥的操作由我本人在可信的环境中完成。目前使用的是 Dot、Codex 和 GitHub，Antigravity 暂未接入。&lt;/p&gt;
+&lt;h2 id="1-工具的分工及配置"&gt;1. 工具的分工及配置&lt;/h2&gt;
+&lt;p&gt;在直接使用 Codex 时，提出需求、安排开发顺序、跟踪进度以及检查测试结果等工作通常由我完成。引入 Dot 后，我希望将其中大部分协调工作交给 Dot。&lt;/p&gt;
+&lt;p&gt;角色与依赖关系&lt;/p&gt;
+&lt;p&gt;图 1　工具分工及依赖关系&lt;/p&gt;
+&lt;p&gt;在这次实践中，各部分的职责如下：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Dot&lt;/strong&gt;：作为项目的 PM，负责把我的需求拆分成工程任务，调度 Codex，跟踪进度并依据实际结果验收。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Codex&lt;/strong&gt;：作为工程执行者，在工作区内修改源码、运行测试及提交代码。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;GitHub&lt;/strong&gt;：保存源码、版本、PR 和 CI 记录，为任务状态提供可核查的依据。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;我&lt;/strong&gt;：决定总体方向、质量要求，审核涉及架构、权限及生产环境的关键变动。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;首先需要解决的是工具的连接问题。我的做法是在 Dot 中连接指定的 GitHub 仓库，再让 Dot 创建一个独立的 Codex 工作任务，测试该任务是否能够实际检出源码及完成构建。&lt;/p&gt;
+&lt;p&gt;Dot 可以读取仓库与 Codex 可以在工作区使用源码，是两个不同的条件，需要分别验证。后续开发尽量沿用已建立的 Codex 任务，不必每次创建新会话。&lt;/p&gt;
+&lt;p&gt;项目涉及的工具不一定都要有直接通信接口。GitHub 中的提交记录、PR 和测试结果可以作为不同执行者之间的共同依据。后续若要加入 Antigravity 进行独立审查，则需要先解决它的实际接入问题。&lt;/p&gt;
+&lt;h2 id="2-如何让-dot-管理项目"&gt;2. 如何让 Dot 管理项目&lt;/h2&gt;
+&lt;p&gt;可以先给 Dot 定义一份项目说明，包括目标、源码位置、当前开发环境、测试方式及允许的操作范围。&lt;/p&gt;
+&lt;p&gt;下面是一个可用的提示词模板，并非本次对话的原文。&lt;/p&gt;
+&lt;pre class="language-text" data-language="text"&gt;&lt;code class="language-text"&gt;你是这个项目的 PM。我负责确定方向、审核关键变动。
+
+项目目标：[目标]
+源码位置：[仓库或项目地址]
+执行者：Codex
+
+先验证仓库及执行环境的访问权限，建立可构建的基线。
+将需求拆分为工程任务，尽量沿用已建立的 Codex 任务。
+每项任务指定修改范围、交付物及验收条件。
+跟踪任务，检查代码差异、CI 和实际运行结果。
+已有权限内的可逆问题由你推进，不必逐项询问。
+
+架构改变、权限或凭据调整、合并、正式发布需要我审批。
+汇报时说明实际完成项、未解决项和需要我决定的事项。
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;项目管理过程中，需要让 Dot 知道哪些操作属于日常工作，哪些是关键变动。例如，检查代码和在开发分支进行测试通常可由它组织执行，而修改生产部署方式则应由我单独审核。模板中的操作范围应根据实际授权调整。&lt;/p&gt;
+&lt;h2 id="3-任务的组织及验收"&gt;3. 任务的组织及验收&lt;/h2&gt;
+&lt;p&gt;我倾向于按阶段安排任务。例如对于一个需要重构的软件，先进行现有实现的审计，再确定方案、开发原型、完成实现及测试，最后处理部署。&lt;/p&gt;
+&lt;p&gt;每项任务至少包含以下内容：&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;项目&lt;/th&gt;
+&lt;th&gt;内容&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Goal&lt;/td&gt;
+&lt;td&gt;任务目标及当前基线版本&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Scope&lt;/td&gt;
+&lt;td&gt;允许修改的部分和明确禁止的动作&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Output&lt;/td&gt;
+&lt;td&gt;代码、测试结果、报告或预览&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Acceptance&lt;/td&gt;
+&lt;td&gt;能够实际检查的完成条件&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Stop&lt;/td&gt;
+&lt;td&gt;权限不足或其他需要我决策的情况&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;以博客框架迁移前的审计为例，可以让 Dot 给 Codex 派发如下任务：&lt;/p&gt;
+&lt;pre class="language-text" data-language="text"&gt;&lt;code class="language-text"&gt;任务：审计现有博客，提出静态网站框架迁移方案。
+
+检查文章、资源、历史链接、RSS 及部署配置。
+在隔离工作区验证现有构建，比较可行的迁移方案。
+本阶段只允许访问和分析，不修改远程仓库，不发布。
+交付推荐方案、兼容性问题及原型的验收指标。
+访问受阻或证据不足时，说明具体原因。
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;在工程执行结束后，Dot 需要检查实际的交付物。对于代码开发，主要包括差异、测试结果以及对应的 CI；如果是网站，还需要实际访问页面进行检查。&lt;/p&gt;
+&lt;p&gt;一个项目可以维护简单的任务表，记录任务编号、执行状态、源码版本、交付链接及未解决问题。任务失败时，保留错误及相关证据，重新组织诊断任务，而不是直接重复执行。&lt;/p&gt;
+&lt;h2 id="4-开发审批和发布"&gt;4. 开发、审批和发布&lt;/h2&gt;
+&lt;p&gt;自动化程度越高，开发与生产之间的隔离越重要。我这次在修改博客之前，先将原来推送即发布的工作流改为构建与发布分离的方式。&lt;/p&gt;
+&lt;p&gt;任务流及审批边界&lt;/p&gt;
+&lt;p&gt;图 2　任务流及审批边界&lt;/p&gt;
+&lt;p&gt;日常开发在独立分支完成，提交后自动构建及测试。Dot 检查 PR 的变更和 CI 结果，验收通过后再申请合并。合并与上线分开审批，即使代码已经进入主分支，也不会自动发布。&lt;/p&gt;
+&lt;p&gt;正式发布前还需要核验待发布的源码版本、目标仓库当前版本及构建产物的校验值。这样可以避免审核后代码又发生变化，或者同时存在多次发布操作时覆盖其他人的修改。&lt;/p&gt;
+&lt;p&gt;我通过手机处理方向和审批即可；遇到涉及账户、权限或密钥的问题，仍需本人完成相应的授权或配置。连接仓库时只选择项目需要的仓库，不需要把所有仓库都交给 Agent。&lt;/p&gt;
+&lt;h2 id="5-博客迁移的实际结果"&gt;5. 博客迁移的实际结果&lt;/h2&gt;
+&lt;p&gt;这次选择了 Astro 来替换原来的 Hexo。先由 Codex 做架构审计及视觉原型，我确认风格后再进入迁移阶段。迁移后的 28 篇文章、74 个历史 HTML 路径及 52 个历史锚点均通过检查，新增、编辑和草稿排除等日常写作操作也进行了验证。&lt;/p&gt;
+&lt;p&gt;在此前的隔离测试中，页面耗时的中位数如下（ms）：&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;页面&lt;/th&gt;
+&lt;th align="right"&gt;Hexo&lt;/th&gt;
+&lt;th align="right"&gt;Astro&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;移动端首页&lt;/td&gt;
+&lt;td align="right"&gt;419&lt;/td&gt;
+&lt;td align="right"&gt;175&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;桌面端首页&lt;/td&gt;
+&lt;td align="right"&gt;421&lt;/td&gt;
+&lt;td align="right"&gt;230&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;技术文章&lt;/td&gt;
+&lt;td align="right"&gt;522&lt;/td&gt;
+&lt;td align="right"&gt;186&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;这些是隔离条件下的测试数据，不是线上性能测试。部分桌面端首次内容绘制指标没有改善。&lt;/p&gt;
+&lt;p&gt;发布阶段遇到过 SSH 认证失败。停止发布后，Dot 安排了独立的只读诊断任务，发现 GitHub Actions 使用的仍是旧 RSA 密钥。我在自己的 Linux 服务器上完成密钥配置，待新的 Ed25519 密钥通过只读验证后，再批准发布。&lt;/p&gt;
+&lt;p&gt;发布结果的三层证据&lt;/p&gt;
+&lt;p&gt;图 3　本次发布的实际证据&lt;/p&gt;
+&lt;p&gt;发布结果可分别通过&lt;a href="https://github.com/hhwon/hhwon.github.io/commit/e4945b6cabeee19f04a7d11a4284fbb16cef6b41"&gt;公开产物提交&lt;/a&gt;、&lt;a href="https://github.com/hhwon/hhwon.github.io/actions/runs/51561091202"&gt;对应的 Pages 运行&lt;/a&gt;和&lt;a href="https://pstudio.me/2021/03/queue/"&gt;实际线上文章&lt;/a&gt;核查。代表性的历史路径、归档、Atom 等均返回 HTTP 200，线上内容与审核产物进行了对照。&lt;/p&gt;
+&lt;p&gt;这个项目的价值在于，我只需要持续给出方向和关键决策，而无需直接管理 Codex 的每一次操作。接下来准备在其他软件项目中继续尝试这一方式，根据不同项目的测试方法及权限要求调整流程。&lt;/p&gt;</content></entry><entry><title>Python中的消息队列工具</title><link href="https://pstudio.me/2021/03/queue/"/><id>https://pstudio.me/2021/03/queue/</id><published>2021-03-23T16:59:16.000Z</published><updated>2021-03-23T16:59:16.000Z</updated><summary>something in research</summary><content type="html">&lt;h3 id="场景"&gt;场景&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;未使用消息队列工具时&lt;/li&gt;
 &lt;/ul&gt;
@@ -483,7 +603,4 @@ t &lt;span class="token operator"&gt;=&lt;/span&gt; &lt;span class="token functi
 &lt;p&gt;我不喜欢跟随别人的脚步去做事情，不喜欢为了某些利益拼尽全力，不喜欢与别人谈论繁琐无聊的话题。五年，让我改变了很多，也学到了很多。五年前，我愿意隔三叉五地在清晨从30公里外赶到学校陪某人去自习，但不知什么时候，初心不在，或已被忙碌又浮夸的生活所埋没。那时的电话可以一直持续，直到被运营商切断，但不知什么时候这种事情开始让我们感到困扰。是的，正如我们当初说的，你影响我，我影响你。我一直在思考我是不是喜欢将自己孤僻的思想传播给人，是的，不过对别人已经不适用了。我们之间确实有很多不一样的地方，让彼此很不适应，但我选择融合，我相信时间会让这些棱角彻底变得平滑，很多很多事情，。你时常让我憧憬未来，但是，我不愿意去想，也许这个地方我还无法触及。&lt;/p&gt;
 &lt;p&gt;最后，关于BU，这我想过，但是无法也不愿放下这份美好，我想一直延续下去，along with you。&lt;/p&gt;
 &lt;hr&gt;
-&lt;p&gt;以上话痨发作。。。&lt;/p&gt;</content></entry><entry><title>浅尝Excel</title><link href="https://pstudio.me/2017/09/excel/"/><id>https://pstudio.me/2017/09/excel/</id><published>2017-09-09T18:17:16.000Z</published><updated>2017-09-09T18:17:16.000Z</updated><summary>excel charts</summary><content type="html">&lt;p&gt;暑期和老教授交流过程中，发现他的文章都是基于Word 和 Excel制作的，令吾辈佩服，感叹其将这俩软件运用得如此精妙。&lt;span id="more"&gt;&lt;/span&gt;关于论文图表（散点图），在我的学习过程中，一直使用的Origin Lab,这个软件使用起来特别简单，简单折腾下基本就可以上手了。而Excel我用的最多的是与Visual Basic结合，可以实现一些很洋气的功能，而图表制作方面，因为其默认图标风格可能与Paper Publication Quality相差甚远，以及师长们一开始推荐使用Origin Lab,使得对Excel作图感到陌生。&lt;/p&gt;
-&lt;p&gt;后来，看了看知乎上关于各作图软件的介绍，以及自己亲手品尝了Excel,才发现，Excel确实强大，no code!&lt;/p&gt;
-&lt;p&gt;最后，附上一张默认风格与修改后的图表图片。
-&lt;img src="https://i.loli.net/2017/09/10/59b54a9ba5bcd.png" alt="外部图片未加载 · excel.png" loading="lazy" decoding="async" referrerpolicy="no-referrer"&gt;&lt;/p&gt;</content></entry></feed>
+&lt;p&gt;以上话痨发作。。。&lt;/p&gt;</content></entry></feed>
