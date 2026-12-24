@@ -1,22 +1,32 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="X-UA-Compatible" content="IE=edge"><title> 学习记录（一） · HUANGWANG'S BLOG</title><meta name="description" content="学习记录（一） - huangwang"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/css/apollo.css"><link rel="search" type="application/opensearchdescription+xml" href="https://pstudio.me/atom.xml" title="HUANGWANG'S BLOG"><meta name="generator" content="Hexo 5.4.0"><link rel="alternate" href="/atom.xml" title="HUANGWANG'S BLOG" type="application/atom+xml">
-</head><body><div class="wrap"><header><a href="/" class="logo-link"><img src="/favicon.png" alt="logo"></a><ul class="nav nav-list"><li class="nav-list-item"><a href="/" target="_self" class="nav-list-link">BLOG</a></li><li class="nav-list-item"><a href="/archives/" target="_self" class="nav-list-link">ARCHIVE</a></li><li class="nav-list-item"><a href="/about/" target="_self" class="nav-list-link">ABOUT</a></li><li class="nav-list-item"><a href="https://x.com/a_hwon" target="_blank" class="nav-list-link">X</a></li><li class="nav-list-item"><a href="https://github.com/hhwon" target="_blank" class="nav-list-link">GITHUB</a></li><li class="nav-list-item"><a href="/atom.xml" target="_self" class="nav-list-link">RSS</a></li></ul></header><main class="container"><div class="post"><article class="post-block"><h1 class="post-title">学习记录（一）</h1><div class="post-info">Dec 8, 2016</div><div class="post-content"><p>这里是我在学习《数值分析》的过程中编写计算程序的一点记录。  </p>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.loli.net https://ooo.0o0.ooo; base-uri 'none'; form-action 'none'"><link rel="icon" href="data:,"><title>学习记录（一） · PSTUDIO</title><meta name="description" content="some code about numerical analysis"><meta name="referrer" content="no-referrer"><meta property="og:title" content="学习记录（一）"><meta property="og:url" content="https://pstudio.me/2016/12/Numerical_1/"><meta property="og:type" content="article"><meta property="og:description" content="some code about numerical analysis"><link rel="canonical" href="https://pstudio.me/2016/12/Numerical_1/"><link rel="alternate" type="application/atom+xml" href="/atom.xml"><link rel="stylesheet" href="/style.css"></head><body><header><a class="brand" href="/"><svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor"><path d="M1 28 10 4h6L7 28zm9 0 9-24h4a8 8 0 0 1 0 16h-4l2-5h2a3 3 0 0 0 0-6l-7 19Z"></path></svg>PSTUDIO</a><nav><a class="active" href="/">Blog</a><a href="/archives/">Archive</a><a href="/about/">About</a><a href="/atom.xml">RSS<small> ↗</small></a></nav></header><main class="reading"><div class="intro"><a href="/">← &nbsp; Blog</a><h1>学习记录（一）</h1><div class="meta">2016-12-08　 /　 1 min read　 /　 study</div></div><article><p>这里是我在学习《数值分析》的过程中编写计算程序的一点记录。</p>
 <ul>
 <li><strong>插值问题</strong></li>
-<li><strong>逼近问题</strong>  </li>
+<li><strong>逼近问题</strong></li>
 </ul>
 <hr>
-<h3 id="插值问题"><a href="#插值问题" class="headerlink" title="插值问题"></a>插值问题</h3><ul>
-<li><p><strong>Lagrange interpolation</strong><br>使用Visual Basic在Excel中编写，计算示例如下</p>
-<span id="more"></span>  
-<p><img src="https://ooo.0o0.ooo/2016/12/07/584853ae7bd36.png" alt="8.PNG"><br>以下为部分源码</p>
-<figure class="highlight vb"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">For</span> i = <span class="number">1</span> <span class="keyword">To</span> n</span><br><span class="line">	<span class="keyword">For</span> j = <span class="number">1</span> <span class="keyword">To</span> n</span><br><span class="line">    	<span class="keyword">If</span> i &lt;&gt; j <span class="keyword">Then</span></span><br><span class="line">    		w(i) = w(i) * (x(i) - x(j))</span><br><span class="line">    	<span class="keyword">Else</span></span><br><span class="line">    		w(i) = w(i)</span><br><span class="line">    	<span class="keyword">End</span> <span class="keyword">If</span></span><br><span class="line">	<span class="keyword">Next</span></span><br><span class="line">	w1 = w1 * (xx - x(i))</span><br><span class="line"><span class="keyword">Next</span></span><br><span class="line"><span class="keyword">For</span> j = <span class="number">1</span> <span class="keyword">To</span> n</span><br><span class="line">	l(j) = w1 / (xx - x(j)) / w(j)</span><br><span class="line">	f = f + l(j) * y(j)</span><br><span class="line"><span class="keyword">Next</span></span><br><span class="line">	fx = f</span><br></pre></td></tr></table></figure></li>
-</ul>
-</div></article></div></main><footer><div class="paginator"><a href="/2017/03/test/" class="prev">PREV</a><a href="/2016/11/hexo_1/" class="next">NEXT</a></div><div id="disqus_thread"></div><script>var disqus_shortname = 'huangwang';
-var disqus_identifier = '2016/12/Numerical_1/';
-var disqus_title = '学习记录（一）';
-var disqus_url = 'https://pstudio.me/2016/12/Numerical_1/';
-(function() {
-    var dsq = document.createElement('script'); dsq.type = 'text/javascript'; dsq.async = true;
-    dsq.src = '//' + disqus_shortname + '.disqus.com/embed.js';
-    (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
-})();</script><script id="dsq-count-scr" src="//huangwang.disqus.com/count.js" async></script><div class="copyright"><p>© 2016 - 2024 <a href="https://pstudio.me">huangwang</a>, powered by <a href="https://hexo.io/" target="_blank">Hexo</a> and <a href="https://github.com/pinggod/hexo-theme-apollo" target="_blank">hexo-theme-apollo</a>.</p></div></footer></div><script async src="//cdn.bootcss.com/mathjax/2.7.0/MathJax.js?config=TeX-MML-AM_CHTML" integrity="sha384-crwIf/BuaWM9rM65iM+dWFldgQ1Un8jWZMuh3puxb8TOY9+linwLoI7ZHZT+aekW" crossorigin="anonymous"></script></body></html>
+<h3 id="插值问题">插值问题</h3>
+<ul>
+<li>
+<p><strong>Lagrange interpolation</strong><br>
+使用Visual Basic在Excel中编写，计算示例如下
+<span id="more"></span><br>
+<img src="https://ooo.0o0.ooo/2016/12/07/584853ae7bd36.png" alt="外部图片未加载 · 8.PNG" loading="lazy" decoding="async" referrerpolicy="no-referrer"><br>
+以下为部分源码</p>
+<pre class="language-vb" data-language="vb"><code class="language-vb"><span class="token keyword">For</span> i <span class="token operator">=</span> <span class="token number">1</span> <span class="token keyword">To</span> n
+	<span class="token keyword">For</span> j <span class="token operator">=</span> <span class="token number">1</span> <span class="token keyword">To</span> n
+    	<span class="token keyword">If</span> i <span class="token operator">&lt;</span><span class="token operator">&gt;</span> j <span class="token keyword">Then</span>
+    		w<span class="token punctuation">(</span>i<span class="token punctuation">)</span> <span class="token operator">=</span> w<span class="token punctuation">(</span>i<span class="token punctuation">)</span> <span class="token operator">*</span> <span class="token punctuation">(</span>x<span class="token punctuation">(</span>i<span class="token punctuation">)</span> <span class="token operator">-</span> x<span class="token punctuation">(</span>j<span class="token punctuation">)</span><span class="token punctuation">)</span>
+    	<span class="token keyword">Else</span>
+    		w<span class="token punctuation">(</span>i<span class="token punctuation">)</span> <span class="token operator">=</span> w<span class="token punctuation">(</span>i<span class="token punctuation">)</span>
+    	<span class="token keyword">End</span> <span class="token keyword">If</span>
+	<span class="token keyword">Next</span>
+	w1 <span class="token operator">=</span> w1 <span class="token operator">*</span> <span class="token punctuation">(</span>xx <span class="token operator">-</span> x<span class="token punctuation">(</span>i<span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token keyword">Next</span>
+<span class="token keyword">For</span> j <span class="token operator">=</span> <span class="token number">1</span> <span class="token keyword">To</span> n
+	l<span class="token punctuation">(</span>j<span class="token punctuation">)</span> <span class="token operator">=</span> w1 <span class="token operator">/</span> <span class="token punctuation">(</span>xx <span class="token operator">-</span> x<span class="token punctuation">(</span>j<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token operator">/</span> w<span class="token punctuation">(</span>j<span class="token punctuation">)</span>
+	f <span class="token operator">=</span> f <span class="token operator">+</span> l<span class="token punctuation">(</span>j<span class="token punctuation">)</span> <span class="token operator">*</span> y<span class="token punctuation">(</span>j<span class="token punctuation">)</span>
+<span class="token keyword">Next</span>
+	fx <span class="token operator">=</span> f
+</code></pre>
+</li>
+</ul></article><div id="disqus_thread" hidden></div><div class="pager"><a href="/2017/03/test/">← 上一篇</a><a href="/2016/11/hexo_1/">下一篇 →</a></div></main><footer>PSTUDIO <a href="/tags/">Tags</a><a href="#">↑ Top</a></footer></body></html>
