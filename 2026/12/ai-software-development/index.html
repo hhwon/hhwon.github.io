@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.loli.net https://ooo.0o0.ooo; base-uri 'none'; form-action 'none'"><link rel="icon" href="data:,"><title>软件开发的奇点：从面向人到面向 AI · PSTUDIO</title><meta name="description" content="对 AI 时代的软件生产方式、使用方式及软件自身价值的思考。"><meta name="referrer" content="no-referrer"><meta property="og:title" content="软件开发的奇点：从面向人到面向 AI"><meta property="og:url" content="https://pstudio.me/2026/12/ai-software-development/"><meta property="og:type" content="article"><meta property="og:description" content="对 AI 时代的软件生产方式、使用方式及软件自身价值的思考。"><link rel="canonical" href="https://pstudio.me/2026/12/ai-software-development/"><link rel="alternate" type="application/atom+xml" href="/atom.xml"><link rel="stylesheet" href="/style.css"></head><body><header><a class="brand" href="/"><svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor"><path d="M1 28 10 4h6L7 28zm9 0 9-24h4a8 8 0 0 1 0 16h-4l2-5h2a3 3 0 0 0 0-6l-7 19Z"></path></svg>PSTUDIO</a><nav><a class="active" href="/">Blog</a><a href="/archives/">Archive</a><a href="/about/">About</a><a href="/atom.xml">RSS<small> ↗</small></a></nav></header><main class="reading"><div class="intro"><a href="/">← &nbsp; Blog</a><h1>软件开发的奇点：从面向人到面向 AI</h1><div class="meta">2026-12-25　 /　 9 min read　 /　 AI · Agent · 软件开发</div></div><article><p>最近一直在思考一个问题：当 AI 使软件开发变得越来越容易时，软件本身的价值究竟发生了什么变化？</p>
+<p>现在有一种观点，认为随着 AI 编程能力的提升，很多软件可能不再需要专门开发，用户完全可以根据自己的需求让 AI 生成相应的程序。但另一方面，我们日常生活中的各种服务仍然建立在软件系统之上。即使将来大量的工作由 AI Agent 完成，它们也需要依赖具体的软件来获取数据、执行计算和完成操作。</p>
+<p>因此，我更倾向于认为，AI 不会让软件失去价值，而是会改变软件的形态以及我们开发软件的方式。</p>
+<h2 id="软件开发的成本">软件开发的成本</h2>
+<p>2023 年，Peng 等人在一项关于 GitHub Copilot 的<a href="https://arxiv.org/abs/2302.06590">对照实验</a>中发现，对于使用 JavaScript 实现 HTTP Server 这一特定任务，使用 Copilot 的参与者平均完成时间减少了 55.8%（仅比较完成任务的参与者）。</p>
+<p>有意思的是，METR 在 2025 年开展的另一项<a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">随机对照实验</a>却得到了相反的结果。16 名具有丰富经验的开源软件开发者，在自己熟悉的代码库中完成 246 项真实开发任务，使用当时的 AI 工具反而使任务完成时间增加了 19%。不过，METR 在 <a href="https://metr.org/blog/2026-02-24-uplift-update/">2026 年 2 月的研究更新</a>中也指出，后续数据受到参与者及任务选择偏差的影响，尚难准确估计新一代 AI 工具带来的效率提升。</p>
+<p>这些研究让我想到 Frederick P. Brooks 在 1986 年的 <a href="https://www.cs.unc.edu/techreports/86-020.pdf">No Silver Bullet</a> 中提出的一个观点。他将软件开发的困难区分为两类：一类源于软件所要描述的问题及其内在复杂性，另一类则源于将这些问题转化为计算机程序的过程。</p>
+<p>即使后者的成本不断降低，前者也并不会随之消失。</p>
+<p>当编写代码不再是软件开发中最主要的成本时，领域知识、业务逻辑、架构设计以及软件的可靠性，可能会成为更重要的竞争因素。对于一些简单的需求，临时生成一个程序或许已经足够。但对于需要长期运行、反复使用且结果必须可信的功能，专门开发软件仍然有其价值。</p>
+<h2 id="软件的使用者正在发生变化">软件的使用者正在发生变化</h2>
+<p>相比于 AI 如何帮助我们开发软件，我更感兴趣的是另外一个问题：<strong>我们应该为谁开发软件？</strong></p>
+<p>传统的软件大多从人的使用习惯出发进行设计。用户需要学习软件的操作方式，通过 GUI 或 CLI 完成一系列操作，最终获得自己需要的结果。</p>
+<p>但如果这些操作可以交给 AI Agent 呢？</p>
+<p>其实，软件功能之间的组合并不是什么新鲜的概念。在 Ritchie 和 Thompson 的经典论文 <a href="https://www.nokia.com/bell-labs/about/dennis-m-ritchie/cacm.html">The UNIX Time-Sharing System</a>（1978 年修订版）中，通过管道将一个程序的输出传递给另一个程序的设计，已经很好地体现了这一思想。每个程序实现相对独立的功能，而复杂的工作则可以通过组合这些程序来完成。</p>
+<p>AI Agent 带来的一个变化是，以往这些组合通常需要由人通过命令或程序来描述，而现在可以尝试由 Agent 根据用户的需求动态完成。</p>
+<p><a href="https://modelcontextprotocol.io/specification/2025-06-18">MCP（Model Context Protocol）</a> 等开放协议的出现也体现了这一趋势：将软件的功能以标准化的方式提供给 AI，使其能够访问不同的数据源和工具，并将它们组合起来。</p>
+<p>如果这一模式进一步发展，我认为未来的软件可能先从单纯面向人，逐渐转向同时面向人和 AI。对于部分功能明确的软件，甚至可以进一步转向主要面向 AI。</p>
+<figure style="max-width:560px;margin:2em auto;padding:0;background:#FAFCFE;color:#214E73;border:1px solid #B6C7D3;font:14px/1.6 sans-serif;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 356" width="100%" role="img" aria-label="软件生产端与使用端的传统形态和 Agent 参与形态对比" style="display:block">
+<title>软件生产端与使用端的传统形态和 Agent 参与形态对比</title>
+<rect width="640" height="356" fill="#FAFCFE"></rect>
+<g font-family="Arial, Noto Sans CJK SC, sans-serif" font-size="26" text-anchor="middle">
+<text x="212" y="50" fill="#526778" font-weight="700">传统形态</text>
+<text x="488" y="50" fill="#214E73" font-weight="700">可能的变化</text>
+<text x="60" y="140" fill="#214E73" font-weight="700">开发端</text>
+<rect x="112" y="74" width="200" height="114" rx="9" fill="#ffffff" stroke="#7893A8" stroke-width="2"></rect>
+<text x="212" y="140" fill="#344956" font-weight="500">人编写软件</text>
+<path d="M324 131h34m-11 -10l11 10 -11 10" fill="none" stroke="#214E73" stroke-width="3" stroke-linejoin="round"></path>
+<rect x="370" y="74" width="236" height="114" rx="9" fill="#E8F2FA" stroke="#7893A8" stroke-width="2"></rect>
+<text x="488" y="140.0" fill="#214E73" font-weight="500">人与 AI 协同开发</text>
+<text x="60" y="278" fill="#214E73" font-weight="700">使用端</text>
+<rect x="112" y="212" width="200" height="114" rx="9" fill="#ffffff" stroke="#7893A8" stroke-width="2"></rect>
+<text x="212" y="278" fill="#344956" font-weight="500">人直接操作软件</text>
+<path d="M324 269h34m-11 -10l11 10 -11 10" fill="none" stroke="#214E73" stroke-width="3" stroke-linejoin="round"></path>
+<rect x="370" y="212" width="236" height="114" rx="9" fill="#E8F2FA" stroke="#7893A8" stroke-width="2"></rect>
+<text x="488" y="256.0" fill="#214E73" font-weight="500">人委托 Agent</text>
+<text x="488" y="300.0" fill="#214E73" font-weight="500">Agent 调用软件</text>
+</g>
+</svg>
+<figcaption style="padding:6px 4px 14px">图1 软件生产方式与使用方式的变化</figcaption>
+</figure>
+<p>例如，文件转换原本可能需要用户打开一个软件，在界面中选择文件并设置转换参数。如果 Agent 可以直接调用文件转换服务，那么用户真正关心的可能只是结果，至于完成这个任务使用了哪个软件、经过了多少操作步骤，反而不那么重要了。</p>
+<h2 id="软件本身一定需要-ai-吗">软件本身一定需要 AI 吗？</h2>
+<p>我觉得没有必要。</p>
+<p>一个能够被 AI 使用的软件，与一个内部集成了大语言模型的软件，是两个不同的概念。</p>
+<p>对于很多已有的软件，与其增加一个新的聊天界面，不如考虑如何将软件的核心功能开放给外部 Agent。软件负责自己擅长的事情，Agent 则负责理解用户的需求以及组织不同的软件来完成任务。</p>
+<p>这样一来，软件与大语言模型之间可以保持相对独立，模型可以不断更新或替换，而软件的核心功能不必因此发生变化。</p>
+<p>当然，这样的设计也会带来一些新的问题。</p>
+<p>以软件的权限控制为例，当软件主要由人操作时，部分操作往往需要经过界面的交互确认。而当 Agent 可以直接调用 API 时，如果软件本身没有足够清晰的权限边界，就可能将读取数据的权限与修改、删除数据的权限混在一起。</p>
+<p>MCP 的规范同样强调用户授权与访问控制，并明确指出，协议本身无法强制保证这些安全原则得到落实。</p>
+<p>在我看来，面向 AI 的软件，可能比传统软件更需要明确自身能够做什么，以及在什么条件下可以做这些事情。不能把软件原本应该解决的安全问题留给大语言模型去判断。</p>
+<figure style="max-width:560px;margin:2em auto;padding:0;background:#FAFCFE;color:#214E73;border:1px solid #B6C7D3;font:14px/1.6 sans-serif;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 528" width="100%" role="img" aria-label="Agent 根据用户目标调用多个服务，每个服务独立执行权限控制" style="display:block">
+<title>Agent 根据用户目标调用多个服务，每个服务独立执行权限控制</title>
+<rect width="640" height="528" fill="#FAFCFE"></rect>
+<g font-family="Arial, Noto Sans CJK SC, sans-serif" font-size="26" text-anchor="middle">
+<rect x="155" y="22" width="330" height="66" rx="9" fill="#ffffff" stroke="#7893A8" stroke-width="2"></rect>
+<text x="320" y="65" fill="#214E73" font-weight="500">人提供目标与授权</text>
+<path d="M320 88v40m-10 -11l10 11 10 -11" fill="none" stroke="#214E73" stroke-width="3" stroke-linejoin="round"></path>
+<rect x="114" y="132" width="412" height="100" rx="9" fill="#E8F2FA" stroke="#7893A8" stroke-width="2"></rect>
+<text x="320" y="171" fill="#214E73" font-weight="700">Agent</text>
+<text x="320" y="209" fill="#214E73" font-weight="500">理解需求，组织工具</text>
+<path d="M320 232v88M116 320H524" fill="none" stroke="#214E73" stroke-width="3" stroke-linejoin="round"></path>
+<text x="426" y="288" fill="#214E73" font-weight="500">调用服务</text>
+<path d="M116 320v42m-10 -11l10 11 10 -11" fill="none" stroke="#214E73" stroke-width="3" stroke-linejoin="round"></path>
+<rect x="22" y="366" width="188" height="136" rx="9" fill="#ffffff" stroke="#7893A8" stroke-width="2"></rect>
+<text x="116" y="409" fill="#214E73" font-weight="700">文件转换</text>
+<path d="M38 428h156" fill="none" stroke="#214E73" stroke-width="3" stroke-linejoin="round"></path>
+<text x="116" y="473" fill="#344956" font-weight="500">API 权限校验</text>
+<path d="M320 320v42m-10 -11l10 11 10 -11" fill="none" stroke="#214E73" stroke-width="3" stroke-linejoin="round"></path>
+<rect x="226" y="366" width="188" height="136" rx="9" fill="#ffffff" stroke="#7893A8" stroke-width="2"></rect>
+<text x="320" y="409" fill="#214E73" font-weight="700">数据查询</text>
+<path d="M242 428h156" fill="none" stroke="#214E73" stroke-width="3" stroke-linejoin="round"></path>
+<text x="320" y="473" fill="#344956" font-weight="500">API 权限校验</text>
+<path d="M524 320v42m-10 -11l10 11 10 -11" fill="none" stroke="#214E73" stroke-width="3" stroke-linejoin="round"></path>
+<rect x="430" y="366" width="188" height="136" rx="9" fill="#ffffff" stroke="#7893A8" stroke-width="2"></rect>
+<text x="524" y="409" fill="#214E73" font-weight="700">任务处理</text>
+<path d="M446 428h156" fill="none" stroke="#214E73" stroke-width="3" stroke-linejoin="round"></path>
+<text x="524" y="473" fill="#344956" font-weight="500">API 权限校验</text>
+</g>
+</svg>
+<figcaption style="padding:6px 4px 14px">图2 Agent 对软件服务的组合调用与权限边界</figcaption>
+</figure>
+<h2 id="一点思考">一点思考</h2>
+<p>或许我们正在经历软件开发的一个奇点。但我所理解的奇点，并不是指 AI 已经能够替代所有软件开发工作，而是软件的生产方式与使用方式正在同时发生变化。</p>
+<p>如果将来人们越来越少直接打开软件，而是通过 Agent 完成各种工作，那么软件开发者还需要像过去一样，为每个功能设计一套完整的用户界面吗？</p>
+<p>对于需要可视化、人工判断和直接交互的场景，界面当然仍有价值。但对于另外一些软件，与其投入大量精力设计操作方式，或许更值得投入精力的是软件本身的核心能力，以及这些能力如何被可靠、安全地调用。</p>
+<p>软件不会因为 AI 的出现而消失。相反，它可能会更加基础化，成为 AI 所依赖的基础设施。</p>
+<p>这也是我认为当前软件开发中一个值得思考的变化：我们不仅在重新学习如何开发软件，也在重新思考软件究竟是为谁开发的。</p></article><div id="disqus_thread" hidden></div><div class="pager"><a href="/2026/12/dot-codex-workflow/">下一篇 →</a></div></main><footer>PSTUDIO <a href="/tags/">Tags</a><a href="#">↑ Top</a></footer></body></html>
