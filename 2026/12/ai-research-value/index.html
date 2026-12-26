@@ -1,0 +1,282 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://giscus.app/default.css; img-src 'self' data: https://i.loli.net https://ooo.0o0.ooo; base-uri 'none'; form-action 'none'; script-src 'sha256-oCxeR3uhlYwyPA2nCrrfEtC6O1dR/wJgsiE24Sfr3+o=' https://giscus.app/client.js; frame-src https://giscus.app"><link rel="icon" href="data:,"><title>AI 时代，科研的价值在哪里？ · PSTUDIO</title><meta name="description" content="AI 时代，科研的价值在哪里？"><meta name="referrer" content="no-referrer"><meta property="og:title" content="AI 时代，科研的价值在哪里？"><meta property="og:url" content="https://pstudio.me/2026/12/ai-research-value/"><meta property="og:type" content="article"><meta property="og:description" content="AI 时代，科研的价值在哪里？"><link rel="canonical" href="https://pstudio.me/2026/12/ai-research-value/"><link rel="alternate" type="application/atom+xml" href="/atom.xml"><link rel="stylesheet" href="/style.css"><meta name="giscus:backlink" content="https://pstudio.me/2026/12/ai-research-value/"></head><body><header><a class="brand" href="/"><svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor"><path d="M1 28 10 4h6L7 28zm9 0 9-24h4a8 8 0 0 1 0 16h-4l2-5h2a3 3 0 0 0 0-6l-7 19Z"></path></svg>PSTUDIO</a><nav><a class="active" href="/">Blog</a><a href="/archives/">Archive</a><a href="/about/">About</a><a href="/atom.xml">RSS<small> ↗</small></a></nav></header><main class="reading"><div class="intro"><a href="/">← &nbsp; Blog</a><h1>AI 时代，科研的价值在哪里？</h1><div class="meta">2026-12-26　 /　 15 min read　 /　 AI · thought</div></div><article><p>上一篇文章中，讨论了 AI 对<a href="https://pstudio.me/2026/12/ai-software-development/">软件开发方式的影响</a>。关于科学研究，我最近也在思考一个类似的问题。</p>
+<p>当文献检索、理论推导、程序编写、数据分析，甚至提出研究假设，都可以在一定程度上交给 AI 完成时，科研人员的工作会发生什么变化？</p>
+<p>现在关于 AI 与科研的讨论，往往集中于 AI 能够提高多少科研效率，以及未来是否有可能出现完全自主的 AI Scientist。但相比于这些问题，我更感兴趣的是：<strong>当完成一项研究的成本不断降低时，什么样的研究会变得更有价值？</strong></p>
+<h2 id="从提高科研效率到改变研究方式">从提高科研效率到改变研究方式</h2>
+<p>在 2024 年的诺贝尔奖演讲中，Demis Hassabis 提到了适合使用 AI 解决的三类问题特征：具有庞大的搜索空间、具有明确的评价目标，以及具有大量数据或准确且高效的模拟器。<a href="https://www.nobelprize.org/uploads/2024/12/hassabis-lecture.pdf">演讲原文</a></p>
+<p>AlphaFold 就是一个很好的例子。它的成功除了得益于机器学习算法的发展，还建立在过去几十年积累的实验数据，以及 CASP 蛋白质结构预测评测体系之上。</p>
+<p>这其中有一点值得注意：在 AI 开始解决这个问题之前，研究者已经投入了大量的时间建立如何判断预测结果是否正确的体系。</p>
+<p>鄂维南院士在 2025 年中关村论坛的<a href="https://bda.pku.edu.cn/info/1003/3292.htm">演讲</a>中也谈到，AI for Science 与大语言模型的一个区别，在于科学研究不仅能够利用已有的数据和理论，还可以通过计算与实验获得新的数据。</p>
+<p>例如，Wang 等人在 2025 年发表的预印本 <a href="https://arxiv.org/abs/2509.14185">Discovery of Unstable Singularities</a> 中，将机器学习与高精度数值优化相结合，在若干流体力学模型中发现了新的不稳定自相似奇异解。这类解很难通过常规数值演化获得，因为极小的扰动就可能使其偏离原有的演化过程。</p>
+<p>这里 AI 发挥的作用，并不只是让原来的数值计算变得更快，而是使研究者有机会发现原本难以获得的解。</p>
+<p>我觉得，这可能才是 AI 对科学研究更有意思的影响。此前一些具有研究价值的问题，可能因为计算量太大、实验成本太高，或者很难确定从哪里开始而被暂时搁置。随着这些限制逐渐减弱，我们或许有必要重新审视这些问题。</p>
+<h2 id="ai-能够提出好的科学问题吗">AI 能够提出好的科学问题吗？</h2>
+<p>2025 年，斯坦福大学的 Si 等人开展了一项很有意思的<a href="https://arxiv.org/abs/2409.04109">研究</a>。他们邀请了超过 100 位自然语言处理领域的研究人员，通过盲评比较由 AI 和人类专家提出的研究想法。结果发现，AI 提出的研究想法在创新性方面获得了更高的评价，但在可行性方面略显不足。</p>
+<p>同一团队随后在 ICLR 2026 发表了另一项<a href="https://openreview.net/pdf?id=Fllp8l6Puy">研究</a>。与前一项研究不同，这次他们邀请了 43 位研究者，将来自 AI 或人类专家的研究方案随机分配给他们，并真正完成相应的实验。参与者平均投入了 103 个小时。</p>
+<p>在研究实际完成后，AI 方案原本在评价上的优势消失了。</p>
+<p>当然，这并不能说明人类提出的研究想法一定更好，也不能据此推断未来 AI 的能力。但这两项研究体现了一个很实际的问题：一个看起来具有创新性的想法，与一个真正具有科学价值的研究成果之间，还有相当大的距离。</p>
+<p>我倒觉得，随着 AI 能够产生越来越多的研究想法，我们可能需要改变筛选研究方向的方式。</p>
+<p>在过去，由于完成一项研究的成本相对较高，往往需要在研究开始之前对其创新性和可行性进行较为充分的论证。未来，或许可以围绕多个潜在的方向，先开展一些成本较低的探索性研究，再根据实际得到的结果决定是否继续。</p>
+<p>如果开展一项小规模研究所需要的时间从几个月缩短到几天，那么选题本身也可以成为一个不断试验和修正的过程。</p>
+<figure style="max-width:560px;margin:2em auto;padding:0;background:#FAFCFE;color:#214E73;border:1px solid #B6C7D3;font:14px/1.6 sans-serif;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 622" width="100%" role="img" aria-labelledby="research-paths-v2-title research-paths-v2-desc" style="display:block">
+<title id="research-paths-v2-title">从单一路径到并行探索</title>
+<desc id="research-paths-v2-desc">概念示意。上图为简化的传统研究路径：科学问题、选定方案、完整研究、评价结果；下图为一种 AI 辅助的研究路径：从同一科学问题出发并行探索候选假设 A、B 和 C，获得初步证据后筛选；一项可修正、一项继续深入研究、一项可暂停。路径分支只是说明，不表示实际结果或用时。</desc>
+<defs>
+  <linearGradient id="paths-v2-field" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#F2F6F8"></stop>
+    <stop offset="1" stop-color="#EAF2F3"></stop>
+  </linearGradient>
+  <pattern id="paths-v2-dots" width="18" height="18" patternUnits="userSpaceOnUse">
+    <circle cx="9" cy="9" r="1.1" fill="#91A9B6" opacity=".34"></circle>
+  </pattern>
+  <marker id="paths-v2-arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto">
+    <path d="M1 1.5 L10 5.5 L1 9.5" fill="none" stroke="#147A76" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+  </marker>
+</defs>
+<rect width="680" height="622" fill="#FBFCFD"></rect>
+<g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Arial, sans-serif">
+  <!-- Editorial heading and benchmark panel -->
+  <text x="28" y="42" fill="#173B4D" font-size="32" font-weight="700">从单一路径到并行探索</text>
+  <path d="M28 62H652" stroke="#9DB2BF" stroke-width="1.3"></path>
+  <rect x="28" y="81" width="33" height="33" rx="3" fill="#5C7585"></rect>
+  <text x="44.5" y="107" fill="#FFFFFF" font-size="24" text-anchor="middle" font-weight="700">A</text>
+  <text x="74" y="107" fill="#405866" font-size="28" font-weight="600">传统路径（简化）</text>
+  <!-- A single trajectory, shown with distinct milestones and no artificial scale -->
+  <path d="M90 161H589" stroke="#E3EAF0" stroke-width="16" stroke-linecap="round"></path>
+  <path d="M90 161H589" stroke="#607D8C" stroke-width="3.8" fill="none" stroke-linecap="round"></path>
+  <g fill="#607D8C">
+    <path d="M173 156l10 5-10 5z"></path>
+    <path d="M339 156l10 5-10 5z"></path>
+    <path d="M505 156l10 5-10 5z"></path>
+  </g>
+  <g stroke="#607D8C" stroke-width="2.7">
+    <circle cx="90" cy="161" r="9.5" fill="#FBFCFD"></circle>
+    <circle cx="256" cy="161" r="8" fill="#FBFCFD"></circle>
+    <circle cx="422" cy="161" r="8" fill="#FBFCFD"></circle>
+    <circle cx="589" cy="161" r="10" fill="#607D8C"></circle>
+    <circle cx="589" cy="161" r="4" fill="#FBFCFD" stroke="none"></circle>
+  </g>
+  <g font-size="26" fill="#405866" text-anchor="middle" font-weight="500">
+    <text x="90" y="208">科学问题</text>
+    <text x="256" y="208">选定方案</text>
+    <text x="422" y="208">完整研究</text>
+    <text x="589" y="208">结果评价</text>
+  </g>
+  <path d="M28 234H652" stroke="#C5D3DB" stroke-width="1.2"></path>
+  <!-- The richer, forked research space and evidence aperture -->
+  <rect x="28" y="251" width="33" height="33" rx="3" fill="#173B4D"></rect>
+  <text x="44.5" y="277" fill="#FFFFFF" text-anchor="middle" font-size="24" font-weight="700">B</text>
+  <text x="74" y="277" fill="#173B4D" font-size="28" font-weight="700">AI 辅助的可能变化</text>
+  <g font-size="25" text-anchor="middle" font-weight="600">
+    <text x="266" y="325" fill="#173B4D">并行小规模预研</text>
+    <text x="448" y="325" fill="#173B4D">证据筛选</text>
+    <text x="574" y="325" fill="#173B4D">后续选择</text>
+  </g>
+  <path d="M132 340H421V553H132Z" fill="url(#paths-v2-field)"></path>
+  <path d="M132 340H421V553H132Z" fill="url(#paths-v2-dots)"></path>
+  <path d="M132 340v213 M421 340v213" fill="none" stroke="#AFBFC8" stroke-dasharray="4 5" stroke-width="1.5"></path>
+  <rect x="421" y="340" width="54" height="213" fill="#DDE9E9"></rect>
+  <path d="M421 340v213 M475 340v213" fill="none" stroke="#6F9497" stroke-width="1.6"></path>
+  <!-- Example branches flow through the same evidence criterion, with
+       different visual routes to a next decision. -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M78 448 C124 448 146 387 198 387 C246 387 271 377 309 385 C347 393 378 384 421 384" stroke="#2A6287" stroke-width="3.8"></path>
+    <path d="M78 448 C132 448 152 448 198 448 C245 448 269 458 309 448 C349 438 383 448 421 448" stroke="#147A76" stroke-width="4.5"></path>
+    <path d="M78 448 C124 448 151 507 198 507 C245 507 269 519 309 507 C347 495 379 510 421 510" stroke="#AD6948" stroke-width="3.8" stroke-dasharray="11 6"></path>
+    <path d="M421 384H475 C514 384 543 374 615 374" stroke="#2A6287" stroke-width="3" stroke-dasharray="4 6"></path>
+    <path d="M421 448H605" stroke="#147A76" stroke-width="4.5" marker-end="url(#paths-v2-arrow)"></path>
+    <path d="M421 510H475 C515 510 543 520 615 520" stroke="#AD6948" stroke-width="3" stroke-dasharray="4 6"></path>
+  </g>
+  <g stroke-width="2.5" fill="#FBFCFD">
+    <circle cx="78" cy="448" r="10" stroke="#173B4D"></circle>
+    <circle cx="198" cy="387" r="6.8" stroke="#2A6287"></circle>
+    <circle cx="309" cy="385" r="5.6" stroke="#2A6287"></circle>
+    <circle cx="198" cy="448" r="6.8" stroke="#147A76"></circle>
+    <circle cx="309" cy="448" r="5.6" stroke="#147A76"></circle>
+    <circle cx="198" cy="507" r="6.8" stroke="#AD6948"></circle>
+    <circle cx="309" cy="507" r="5.6" stroke="#AD6948"></circle>
+    <rect x="441" y="377" width="14" height="14" rx="2" stroke="#2A6287"></rect>
+    <rect x="441" y="441" width="14" height="14" rx="2" stroke="#147A76"></rect>
+    <rect x="441" y="503" width="14" height="14" rx="2" stroke="#AD6948"></rect>
+    <circle cx="615" cy="374" r="6.5" stroke="#2A6287"></circle>
+    <circle cx="615" cy="520" r="6.5" stroke="#AD6948"></circle>
+    <circle cx="615" cy="448" r="10.5" fill="#147A76" stroke="#147A76"></circle>
+    <circle cx="615" cy="448" r="4.2" fill="#FFFFFF" stroke="none"></circle>
+  </g>
+  <!-- Clear labels adjacent to traces, not over lines -->
+  <g font-size="26" font-weight="600" text-anchor="middle">
+    <text x="78" y="409" fill="#173B4D">科学问题</text>
+    <text x="244" y="374" fill="#2A6287">假设 A</text>
+    <text x="244" y="435" fill="#116B68">假设 B</text>
+    <text x="244" y="494" fill="#9B5636">假设 C</text>
+    <text x="567" y="359" fill="#2A6287">修正假设</text>
+    <text x="567" y="432" fill="#116B68">深入研究</text>
+    <text x="567" y="548" fill="#9B5636">暂停探索</text>
+  </g>
+  <path d="M28 579H652" stroke="#C5D3DB" stroke-width="1.2"></path>
+  <text x="340" y="608" fill="#536B78" font-size="24" text-anchor="middle">概念示意 · 不代表固定流程或研究用时</text>
+</g>
+</svg>
+<figcaption style="padding:.5em .8em">图1 科研探索路径的可能变化</figcaption>
+</figure>
+<h2 id="科学发现与科学理解">科学发现与科学理解</h2>
+<p>2026 年 9 月，陶哲轩与另外 24 位菲尔兹奖得主联合发表了一份关于 AI 与数学研究的<a href="https://terrytao.wordpress.com/2026/09/11/a-severe-misalignment-of-ai-in-mathematics/">声明</a>。</p>
+<p>其中一个观点让我很感兴趣：解决数学问题并不是数学研究的最终目的，它更重要的作用在于促进我们对数学结构的理解，以及发展新的思想与方法。</p>
+<p>仔细想想，这个问题并不只存在于数学领域。</p>
+<p>例如，对于同一个物理现象，可能存在两种不同的理论解释，并且二者都能够很好地拟合目前的实验数据。如果 AI 进一步提高了预测精度，但我们依然无法区分这两种解释，那么我们是否真的对这个现象有了更深入的理解？</p>
+<p>在这种情况下，更有价值的工作可能是找到一个新的实验条件，使得两种理论给出明显不同的预测，然后通过实验来判断。</p>
+<p>随着 AI 搜索与计算能力的提升，寻找这种能够区分不同理论的条件，或许也可以在很大程度上交给 AI 完成。</p>
+<figure style="max-width:560px;margin:2em auto;padding:0;background:#FAFCFE;color:#214E73;border:1px solid #B6C7D3;font:14px/1.6 sans-serif;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 747" width="100%" role="img" aria-labelledby="research-hypotheses-v2-title research-hypotheses-v2-desc" style="display:block">
+<title id="research-hypotheses-v2-title">从拟合已有观测到区分科学假设</title>
+<desc id="research-hypotheses-v2-desc">两幅概念示意图，非实测数据，没有数值坐标。A 图展示假设 A 的蓝色实线与假设 B 的棕色虚线在已有实验范围内近似重合。B 图在更广的实验条件下延伸两条预测，二者出现明显差异；浅色窄带标出候选验证条件，双向箭头表示两种预测的差异，可用于设计区分假设的新实验。两图只说明原理，不构成数据或实验证据。</desc>
+<defs>
+  <marker id="hypotheses-v2-axis" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+    <path d="M1 1.5 L9 5 L1 8.5" fill="none" stroke="#405866" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+  </marker>
+  <linearGradient id="hypotheses-v2-observed" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E7F0F4"></stop>
+    <stop offset="1" stop-color="#F2F7F8"></stop>
+  </linearGradient>
+</defs>
+<rect width="680" height="747" fill="#FBFCFD"></rect>
+<g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Arial, sans-serif">
+  <text x="28" y="42" fill="#173B4D" font-size="32" font-weight="700">可区分性从何而来？</text>
+  <path d="M28 62H652" stroke="#9DB2BF" stroke-width="1.3"></path>
+  <rect x="28" y="81" width="33" height="33" rx="3" fill="#5C7585"></rect>
+  <text x="44.5" y="107" fill="#FFFFFF" font-size="24" text-anchor="middle" font-weight="700">A</text>
+  <text x="74" y="107" fill="#173B4D" font-size="28" font-weight="600">已有观测：预测近似重合</text>
+  <rect x="85" y="133" width="550" height="164" fill="url(#hypotheses-v2-observed)"></rect>
+  <g fill="none" stroke="#405866" stroke-width="2.6" marker-end="url(#hypotheses-v2-axis)">
+    <path d="M85 297H645"></path>
+    <path d="M85 297V128"></path>
+  </g>
+  <path d="M100 278 C261 242.5 442.4 162.5 621 147" fill="none" stroke="#2A6287" stroke-width="4.3" stroke-linecap="round"></path>
+  <path d="M100 282.4 C261 247 442.4 169.2 621 153.7" fill="none" stroke="#AD6948" stroke-width="4" stroke-linecap="round" stroke-dasharray="12 8"></path>
+  <!-- A restrained magnification cue (no measurements or synthetic scatter points) -->
+  <path d="M420 228L381 198" stroke="#536B78" stroke-width="1.8" stroke-linecap="round"></path>
+  <text x="430" y="247" font-size="27" font-weight="600" fill="#405866">难以区分</text>
+  <g text-anchor="middle" font-size="26" fill="#405866">
+    <text x="37" y="218" transform="rotate(-90 37 218)">预测响应</text>
+    <text x="360" y="330">已有实验条件</text>
+  </g>
+  <path d="M28 350H652" stroke="#C5D3DB" stroke-width="1.2"></path>
+  <rect x="28" y="367" width="33" height="33" rx="3" fill="#173B4D"></rect>
+  <text x="44.5" y="393" fill="#FFFFFF" font-size="24" font-weight="700" text-anchor="middle">B</text>
+  <text x="74" y="393" fill="#173B4D" font-size="28" font-weight="700">新实验条件：预测出现分歧</text>
+  <rect x="85" y="414" width="225" height="188" fill="url(#hypotheses-v2-observed)"></rect>
+  <rect x="519" y="414" width="30" height="188" fill="#F2E9DE"></rect>
+  <path d="M310 414V602" fill="none" stroke="#9DB2BF" stroke-width="1.5" stroke-dasharray="5 6"></path>
+  <path d="M534 414V602" fill="none" stroke="#AE8F71" stroke-width="1.7" stroke-dasharray="4 5"></path>
+  <g font-size="24" fill="#536B78" text-anchor="middle" font-weight="500">
+    <text x="197" y="441">已有范围</text>
+    <text x="415" y="441" fill="#405866">待探索范围</text>
+  </g>
+  <g fill="none" stroke="#405866" stroke-width="2.6" marker-end="url(#hypotheses-v2-axis)">
+    <path d="M85 602H645"></path>
+    <path d="M85 602V409"></path>
+  </g>
+  <path d="M100 582 C165 566 238 530 310 523 C384 516 472 473 534 454 C568 442 597 433 621 429" fill="none" stroke="#2A6287" stroke-width="4.3" stroke-linecap="round"></path>
+  <path d="M100 584 C165 568 238 533 310 526 C384 520 472 545 534 562 C568 571 597 581 621 586" fill="none" stroke="#AD6948" stroke-width="4" stroke-dasharray="12 8" stroke-linecap="round"></path>
+  <g stroke="none">
+    <circle cx="534" cy="454" r="7" fill="#2A6287"></circle>
+    <circle cx="534" cy="562" r="7" fill="#AD6948"></circle>
+  </g>
+  <path d="M534 470V546 M528 478l6-8 6 8 M528 538l6 8 6-8" fill="none" stroke="#173B4D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+  <text x="551" y="516" fill="#173B4D" font-size="26" font-weight="700">预测差异</text>
+  <g font-size="26" font-weight="500" fill="#405866" text-anchor="middle">
+    <text x="37" y="512" transform="rotate(-90 37 512)">预测响应</text>
+    <text x="270" y="635">实验条件</text>
+    <text x="534" y="635" fill="#173B4D" font-weight="600">候选验证条件</text>
+  </g>
+  <!-- Shared, color-and-dash redundant legend -->
+  <path d="M28 656H652" stroke="#C5D3DB" stroke-width="1.2"></path>
+  <g fill="#405866" font-size="26" font-weight="500">
+    <path d="M112 680H170" stroke="#2A6287" stroke-width="4" stroke-linecap="round"></path>
+    <text x="181" y="689">假设 A</text>
+    <path d="M355 680H413" stroke="#AD6948" stroke-width="4" stroke-dasharray="12 8" stroke-linecap="round"></path>
+    <text x="424" y="689">假设 B</text>
+  </g>
+  <text x="340" y="730" text-anchor="middle" fill="#536B78" font-size="24">概念示意 · 非实测数据</text>
+</g>
+</svg>
+<figcaption style="padding:.5em .8em">图2 从已有观测到区分不同科学假设（概念示意）</figcaption>
+</figure>
+<p>但这里有一个前提，即我们仍然需要知道什么样的证据能够支持或者否定一种理论。对于计算科学而言，程序是否正确地求解了方程，与这些方程是否能够描述真实的物理现象，也是两个不同的问题。</p>
+<p>2024 年，Messeri 和 Crockett 在《Nature》发表了一篇题为 <a href="https://www.nature.com/articles/s41586-024-07146-0">Artificial intelligence and illusions of understanding in scientific research</a> 的文章。他们担心，AI 在提高科研效率的同时，也有可能使研究者产生一种理解的错觉，即误以为自己对所研究的问题有了更深入的认识。</p>
+<p>当获得一个结果变得越来越容易时，我们是不是应该花更多的时间理解这个结果？</p>
+<h2 id="科研会不会变得越来越同质化">科研会不会变得越来越同质化？</h2>
+<p>Hao 等人在 2026 年发表的一项<a href="https://www.nature.com/articles/s41586-025-09922-y">研究</a>中，分析了约 4130 万篇自然科学论文。他们发现，AI 的应用与研究人员个人科研产出及影响力的提升相关，但从科学研究的整体来看，涉及的研究主题反而有所收缩，并逐渐向数据资源相对丰富的方向集中。</p>
+<p>这项研究覆盖了包括传统机器学习、深度学习在内的多个发展阶段，并不能简单地将这一现象归因于目前的生成式 AI。</p>
+<p>不过，我认为这是一个值得关注的趋势。</p>
+<p>如果越来越多的研究者使用相似的 AI 模型，获取相似的文献和知识，采用相似的公开数据集及评价指标，那么即使每个人的研究效率都得到了提升，科学研究的探索范围也不一定随之扩大。</p>
+<p>当然，也可以从另外一个角度看待这一问题。</p>
+<p>当已有的数据和知识变得越来越容易利用时，获得新的、具有科学意义的实验数据，建立新的评价基准，或者发现已有理论无法解释的现象，可能会变得更有价值。</p>
+<p>而这些工作并不一定需要大规模的科研投入。有时候，一个经过仔细设计、能够区分不同解释的实验，可能比在已有数据集上进一步提高预测精度更有意义。</p>
+<h2 id="一点思考">一点思考</h2>
+<p>Richard Hamming 在 1986 年的演讲 <a href="https://fanchung.ucsd.edu/reading/hamming.html">You and Your Research</a> 中建议科研人员经常思考所在领域的重要问题，以及解决这些问题是否存在可行的途径。</p>
+<p>我觉得，AI 的发展可能改变的，恰恰是这里所说的解决问题的途径。过去很多问题虽然重要，但受限于当时的技术手段，很难找到实际可行的研究方案。现在，一部分限制正在消失。</p>
+<p>或许未来的科研工作不再需要像过去那样，由研究人员亲自完成从文献检索、理论推导到数值计算和实验分析的每一个步骤。我们可以同时探索多种可能的方案，也可以让 AI 主动提出反例，尝试否定已有的结论。</p>
+<p>但我并不认为，简单地将科研分为人负责思考、AI 负责执行，就是未来最终的形态。AI 同样可以参与假设的提出以及已有科学理论的重新构建。</p>
+<p>真正值得担心的，可能反而是当这些事情都可以交给 AI 时，我们是否还愿意花时间去理解一个问题本身。</p>
+<p>对于培养科研人员而言，这一点尤其重要。如果在学习一种理论的时候，可以直接让 AI 完成所有的推导，那么我们虽然可以更早地获得正确答案，却不一定有机会培养发现问题的能力。</p>
+<p>以后衡量一项科研工作的价值，或许应该更多地关注它改变了什么：是否揭示了新的现象，是否改变了我们对已有问题的认识，或者是否为之后的研究提供了新的可能性。</p>
+<p>当获得答案不再那么困难时，什么问题值得回答，什么样的答案值得相信，可能才是更值得研究的事情。</p></article><div id="disqus_thread" hidden></div><section id="post-comments" data-category="Announcements" data-category-id="DIC_kwDOK0UHXc4DOYPV" aria-label="文章评论"><p style="color:var(--dim);font-size:.95rem">点击后加载 Giscus。登录 GitHub 后可发表评论，内容将在 GitHub Discussions 公开。</p><button type="button" style="min-height:44px;padding:8px 16px;color:var(--blue);background:var(--soft);border:1px solid var(--line);border-radius:8px;cursor:pointer;font:inherit">查看或写评论</button><span role="status"></span><div class="giscus"></div><script data-cfasync="false">;(() => {
+  const root = document.getElementById('post-comments')
+  const button = root.querySelector('button')
+  const status = root.querySelector('[role=status]')
+  const mount = root.querySelector('.giscus')
+  const origin = 'https://giscus.app'
+  button.onclick = () => {
+    button.hidden = true
+    status.textContent = '正在加载评论…'
+    const script = document.createElement('script')
+    const timeout = setTimeout(fail, 12000)
+    function fail() {
+      clearTimeout(timeout)
+      window.removeEventListener('message', receive)
+      script.remove()
+      mount.hidden = true
+      mount.replaceChildren()
+      status.textContent = '评论暂不可用。'
+      // Start with a clean document, including any client.js event listeners.
+      button.textContent = '刷新页面后重试'
+      button.onclick = () => location.reload()
+      button.hidden = false
+    }
+    function receive(event) {
+      const frame = mount.querySelector('iframe')
+      if (!frame || event.origin !== origin || event.source !== frame.contentWindow) return
+      const data = event.data?.giscus
+      if (data?.error && !String(data.error).includes('Discussion not found')) return fail()
+      if (Number(data?.resizeHeight) > 0) {
+        clearTimeout(timeout)
+        status.textContent = ''
+      }
+    }
+    // client.js reads location.pathname and forwards location.href. Normalize
+    // index.html and URL encoding, discard tracking parameters, preserve OAuth.
+    const canonical = new URL(document.querySelector('link[rel=canonical]').href)
+    const url = new URL(location.href)
+    const session = url.searchParams.get('giscus')
+    url.pathname = canonical.pathname
+    url.search = ''
+    if (session) url.searchParams.set('giscus',session)
+    history.replaceState(history.state,'',url)
+    Object.assign(script.dataset, {
+      repo:'hhwon/hhwon.github.io', repoId:'R_kgDOK0UHXQ',
+      category:root.dataset.category, categoryId:root.dataset.categoryId,
+      mapping:'pathname', strict:'1', reactionsEnabled:'0', emitMetadata:'0',
+      theme:'preferred_color_scheme', lang:document.documentElement.lang
+    })
+    script.integrity = 'sha256-SBqvde6eszAbC7r/Rapmayrt8h3IkICz3sMx6GN/v8M='
+    script.async = true
+    script.crossOrigin = 'anonymous'
+    script.referrerPolicy = 'no-referrer'
+    script.src = origin + '/client.js'
+    script.onerror = fail
+    window.addEventListener('message', receive)
+    root.append(script)
+  }
+})()
+</script></section><div class="pager"><a href="/2026/12/ai-software-development/">下一篇 →</a></div></main><footer>PSTUDIO <a href="/tags/">Tags</a><a href="#">↑ Top</a></footer></body></html>
