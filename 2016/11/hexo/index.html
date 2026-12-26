@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.loli.net https://ooo.0o0.ooo; base-uri 'none'; form-action 'none'"><link rel="icon" href="data:,"><title>如何在VPS上搭建自己的个人blog（一） · PSTUDIO</title><meta name="description" content="Introduce experience on hexo"><meta name="referrer" content="no-referrer"><meta property="og:title" content="如何在VPS上搭建自己的个人blog（一）"><meta property="og:url" content="https://pstudio.me/2016/11/hexo/"><meta property="og:type" content="article"><meta property="og:description" content="Introduce experience on hexo"><link rel="canonical" href="https://pstudio.me/2016/11/hexo/"><link rel="alternate" type="application/atom+xml" href="/atom.xml"><link rel="stylesheet" href="/style.css"></head><body><header><a class="brand" href="/"><svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor"><path d="M1 28 10 4h6L7 28zm9 0 9-24h4a8 8 0 0 1 0 16h-4l2-5h2a3 3 0 0 0 0-6l-7 19Z"></path></svg>PSTUDIO</a><nav><a class="active" href="/">Blog</a><a href="/archives/">Archive</a><a href="/about/">About</a><a href="/atom.xml">RSS<small> ↗</small></a></nav></header><main class="reading"><div class="intro"><a href="/">← &nbsp; Blog</a><h1>如何在VPS上搭建自己的个人blog（一）</h1><div class="meta">2016-11-21　 /　 2 min read　 /　 Share</div></div><article><p>最近折腾于个人博客的建立，一开始建立基于wordpress，但后来听闻Hexo，看后其极简的风格感觉逼格极高，遂开始搭建起基于Hexo的个人Blog。经过一天的折腾，在解决遇到的各种问题后，终于完成了此blog的大体框架。现将搭建过程以及在其中遇到的一系列的问题记录<del>与</del>于此。
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://giscus.app/default.css; img-src 'self' data: https://i.loli.net https://ooo.0o0.ooo; base-uri 'none'; form-action 'none'; script-src 'sha256-oCxeR3uhlYwyPA2nCrrfEtC6O1dR/wJgsiE24Sfr3+o=' https://giscus.app/client.js; frame-src https://giscus.app"><link rel="icon" href="data:,"><title>如何在VPS上搭建自己的个人blog（一） · PSTUDIO</title><meta name="description" content="Introduce experience on hexo"><meta name="referrer" content="no-referrer"><meta property="og:title" content="如何在VPS上搭建自己的个人blog（一）"><meta property="og:url" content="https://pstudio.me/2016/11/hexo/"><meta property="og:type" content="article"><meta property="og:description" content="Introduce experience on hexo"><link rel="canonical" href="https://pstudio.me/2016/11/hexo/"><link rel="alternate" type="application/atom+xml" href="/atom.xml"><link rel="stylesheet" href="/style.css"><meta name="giscus:backlink" content="https://pstudio.me/2016/11/hexo/"></head><body><header><a class="brand" href="/"><svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor"><path d="M1 28 10 4h6L7 28zm9 0 9-24h4a8 8 0 0 1 0 16h-4l2-5h2a3 3 0 0 0 0-6l-7 19Z"></path></svg>PSTUDIO</a><nav><a class="active" href="/">Blog</a><a href="/archives/">Archive</a><a href="/about/">About</a><a href="/atom.xml">RSS<small> ↗</small></a></nav></header><main class="reading"><div class="intro"><a href="/">← &nbsp; Blog</a><h1>如何在VPS上搭建自己的个人blog（一）</h1><div class="meta">2016-11-21　 /　 2 min read　 /　 Share</div></div><article><p>最近折腾于个人博客的建立，一开始建立基于wordpress，但后来听闻Hexo，看后其极简的风格感觉逼格极高，遂开始搭建起基于Hexo的个人Blog。经过一天的折腾，在解决遇到的各种问题后，终于完成了此blog的大体框架。现将搭建过程以及在其中遇到的一系列的问题记录<del>与</del>于此。
 <span id="more"></span></p>
 <ol>
 <li>准备工作</li>
@@ -94,4 +94,62 @@ VPS(Virtual Private Server),最近看到一句话，“每一个梦想成为魔�
 <h3 id="Install-Nginx"><strong>Install Nginx</strong></h3>
 <pre class="language-shell" data-language="shell"><code class="language-shell"><span class="token function">sudo</span> <span class="token function">apt-get</span> <span class="token function">install</span> nginx
 </code></pre>
-<p>至此，服务端基本的软件安装完毕，接下来需要开始配置</p></article><div id="disqus_thread" hidden></div><div class="pager"><a href="/2016/11/hexo_1/">← 上一篇</a><a href="/2016/11/hello_world/">下一篇 →</a></div></main><footer>PSTUDIO <a href="/tags/">Tags</a><a href="#">↑ Top</a></footer></body></html>
+<p>至此，服务端基本的软件安装完毕，接下来需要开始配置</p></article><div id="disqus_thread" hidden></div><section id="post-comments" data-category="Announcements" data-category-id="DIC_kwDOK0UHXc4DOYPV" aria-label="文章评论"><p style="color:var(--dim);font-size:.95rem">点击后加载 Giscus。登录 GitHub 后可发表评论，内容将在 GitHub Discussions 公开。</p><button type="button" style="min-height:44px;padding:8px 16px;color:var(--blue);background:var(--soft);border:1px solid var(--line);border-radius:8px;cursor:pointer;font:inherit">查看或写评论</button><span role="status"></span><div class="giscus"></div><script>;(() => {
+  const root = document.getElementById('post-comments')
+  const button = root.querySelector('button')
+  const status = root.querySelector('[role=status]')
+  const mount = root.querySelector('.giscus')
+  const origin = 'https://giscus.app'
+  button.onclick = () => {
+    button.hidden = true
+    status.textContent = '正在加载评论…'
+    const script = document.createElement('script')
+    const timeout = setTimeout(fail, 12000)
+    function fail() {
+      clearTimeout(timeout)
+      window.removeEventListener('message', receive)
+      script.remove()
+      mount.hidden = true
+      mount.replaceChildren()
+      status.textContent = '评论暂不可用。'
+      // Start with a clean document, including any client.js event listeners.
+      button.textContent = '刷新页面后重试'
+      button.onclick = () => location.reload()
+      button.hidden = false
+    }
+    function receive(event) {
+      const frame = mount.querySelector('iframe')
+      if (!frame || event.origin !== origin || event.source !== frame.contentWindow) return
+      const data = event.data?.giscus
+      if (data?.error && !String(data.error).includes('Discussion not found')) return fail()
+      if (Number(data?.resizeHeight) > 0) {
+        clearTimeout(timeout)
+        status.textContent = ''
+      }
+    }
+    // client.js reads location.pathname and forwards location.href. Normalize
+    // index.html and URL encoding, discard tracking parameters, preserve OAuth.
+    const canonical = new URL(document.querySelector('link[rel=canonical]').href)
+    const url = new URL(location.href)
+    const session = url.searchParams.get('giscus')
+    url.pathname = canonical.pathname
+    url.search = ''
+    if (session) url.searchParams.set('giscus',session)
+    history.replaceState(history.state,'',url)
+    Object.assign(script.dataset, {
+      repo:'hhwon/hhwon.github.io', repoId:'R_kgDOK0UHXQ',
+      category:root.dataset.category, categoryId:root.dataset.categoryId,
+      mapping:'pathname', strict:'1', reactionsEnabled:'0', emitMetadata:'0',
+      theme:'preferred_color_scheme', lang:document.documentElement.lang
+    })
+    script.integrity = 'sha256-SBqvde6eszAbC7r/Rapmayrt8h3IkICz3sMx6GN/v8M='
+    script.async = true
+    script.crossOrigin = 'anonymous'
+    script.referrerPolicy = 'no-referrer'
+    script.src = origin + '/client.js'
+    script.onerror = fail
+    window.addEventListener('message', receive)
+    root.append(script)
+  }
+})()
+</script></section><div class="pager"><a href="/2016/11/hexo_1/">← 上一篇</a><a href="/2016/11/hello_world/">下一篇 →</a></div></main><footer>PSTUDIO <a href="/tags/">Tags</a><a href="#">↑ Top</a></footer></body></html>

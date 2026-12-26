@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.loli.net https://ooo.0o0.ooo; base-uri 'none'; form-action 'none'"><link rel="icon" href="data:,"><title>记一次腾讯云实例迁移 · PSTUDIO</title><meta name="description" content="跨可用区实例迁移"><meta name="referrer" content="no-referrer"><meta property="og:title" content="记一次腾讯云实例迁移"><meta property="og:url" content="https://pstudio.me/2019/06/qcloud/"><meta property="og:type" content="article"><meta property="og:description" content="跨可用区实例迁移"><link rel="canonical" href="https://pstudio.me/2019/06/qcloud/"><link rel="alternate" type="application/atom+xml" href="/atom.xml"><link rel="stylesheet" href="/style.css"></head><body><header><a class="brand" href="/"><svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor"><path d="M1 28 10 4h6L7 28zm9 0 9-24h4a8 8 0 0 1 0 16h-4l2-5h2a3 3 0 0 0 0-6l-7 19Z"></path></svg>PSTUDIO</a><nav><a class="active" href="/">Blog</a><a href="/archives/">Archive</a><a href="/about/">About</a><a href="/atom.xml">RSS<small> ↗</small></a></nav></header><main class="reading"><div class="intro"><a href="/">← &nbsp; Blog</a><h1>记一次腾讯云实例迁移</h1><div class="meta">2019-06-26　 /　 3 min read　 /　 Linux</div></div><article><p>迫于最近的一台Debian 9的实例即将过期，本着节约资金的原则，又开了一年的学生机。<span id="more"></span></p>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://giscus.app/default.css; img-src 'self' data: https://i.loli.net https://ooo.0o0.ooo; base-uri 'none'; form-action 'none'; script-src 'sha256-oCxeR3uhlYwyPA2nCrrfEtC6O1dR/wJgsiE24Sfr3+o=' https://giscus.app/client.js; frame-src https://giscus.app"><link rel="icon" href="data:,"><title>记一次腾讯云实例迁移 · PSTUDIO</title><meta name="description" content="跨可用区实例迁移"><meta name="referrer" content="no-referrer"><meta property="og:title" content="记一次腾讯云实例迁移"><meta property="og:url" content="https://pstudio.me/2019/06/qcloud/"><meta property="og:type" content="article"><meta property="og:description" content="跨可用区实例迁移"><link rel="canonical" href="https://pstudio.me/2019/06/qcloud/"><link rel="alternate" type="application/atom+xml" href="/atom.xml"><link rel="stylesheet" href="/style.css"><meta name="giscus:backlink" content="https://pstudio.me/2019/06/qcloud/"></head><body><header><a class="brand" href="/"><svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor"><path d="M1 28 10 4h6L7 28zm9 0 9-24h4a8 8 0 0 1 0 16h-4l2-5h2a3 3 0 0 0 0-6l-7 19Z"></path></svg>PSTUDIO</a><nav><a class="active" href="/">Blog</a><a href="/archives/">Archive</a><a href="/about/">About</a><a href="/atom.xml">RSS<small> ↗</small></a></nav></header><main class="reading"><div class="intro"><a href="/">← &nbsp; Blog</a><h1>记一次腾讯云实例迁移</h1><div class="meta">2019-06-26　 /　 3 min read　 /　 Linux</div></div><article><p>迫于最近的一台Debian 9的实例即将过期，本着节约资金的原则，又开了一年的学生机。<span id="more"></span></p>
 <h3 id="原由">原由</h3>
 <p>1核1G, 50G数据盘，50G系统盘，当初搭建环境的时候，也是考虑十分不足，为今天埋下了坑。因为Mysql上要存储大量的数据（高达30G），故将mysql所在的文件夹<code>/usr</code>放在了数据盘，并清空了系统盘上的<code>/usr</code>内的所有文件（掩面）。</p>
 <h3 id="行动">行动</h3>
@@ -18,4 +18,62 @@
 mount --bind / /tmp/root       # 将系统盘挂载至上面新建的文件夹
 rsync -av /usr /tmp/root/usr   # 将数据盘上的数据拷贝至系统盘中的/usr文件夹
 </code></pre>
-<p>注释或删掉<code>/etc/fstab</code>中自行配置的数据盘的相关配置，再重启实例大概就解决了。</p></article><div id="disqus_thread" hidden></div><div class="pager"><a href="/2020/08/wordpress/">← 上一篇</a><a href="/2019/04/3years/">下一篇 →</a></div></main><footer>PSTUDIO <a href="/tags/">Tags</a><a href="#">↑ Top</a></footer></body></html>
+<p>注释或删掉<code>/etc/fstab</code>中自行配置的数据盘的相关配置，再重启实例大概就解决了。</p></article><div id="disqus_thread" hidden></div><section id="post-comments" data-category="Announcements" data-category-id="DIC_kwDOK0UHXc4DOYPV" aria-label="文章评论"><p style="color:var(--dim);font-size:.95rem">点击后加载 Giscus。登录 GitHub 后可发表评论，内容将在 GitHub Discussions 公开。</p><button type="button" style="min-height:44px;padding:8px 16px;color:var(--blue);background:var(--soft);border:1px solid var(--line);border-radius:8px;cursor:pointer;font:inherit">查看或写评论</button><span role="status"></span><div class="giscus"></div><script>;(() => {
+  const root = document.getElementById('post-comments')
+  const button = root.querySelector('button')
+  const status = root.querySelector('[role=status]')
+  const mount = root.querySelector('.giscus')
+  const origin = 'https://giscus.app'
+  button.onclick = () => {
+    button.hidden = true
+    status.textContent = '正在加载评论…'
+    const script = document.createElement('script')
+    const timeout = setTimeout(fail, 12000)
+    function fail() {
+      clearTimeout(timeout)
+      window.removeEventListener('message', receive)
+      script.remove()
+      mount.hidden = true
+      mount.replaceChildren()
+      status.textContent = '评论暂不可用。'
+      // Start with a clean document, including any client.js event listeners.
+      button.textContent = '刷新页面后重试'
+      button.onclick = () => location.reload()
+      button.hidden = false
+    }
+    function receive(event) {
+      const frame = mount.querySelector('iframe')
+      if (!frame || event.origin !== origin || event.source !== frame.contentWindow) return
+      const data = event.data?.giscus
+      if (data?.error && !String(data.error).includes('Discussion not found')) return fail()
+      if (Number(data?.resizeHeight) > 0) {
+        clearTimeout(timeout)
+        status.textContent = ''
+      }
+    }
+    // client.js reads location.pathname and forwards location.href. Normalize
+    // index.html and URL encoding, discard tracking parameters, preserve OAuth.
+    const canonical = new URL(document.querySelector('link[rel=canonical]').href)
+    const url = new URL(location.href)
+    const session = url.searchParams.get('giscus')
+    url.pathname = canonical.pathname
+    url.search = ''
+    if (session) url.searchParams.set('giscus',session)
+    history.replaceState(history.state,'',url)
+    Object.assign(script.dataset, {
+      repo:'hhwon/hhwon.github.io', repoId:'R_kgDOK0UHXQ',
+      category:root.dataset.category, categoryId:root.dataset.categoryId,
+      mapping:'pathname', strict:'1', reactionsEnabled:'0', emitMetadata:'0',
+      theme:'preferred_color_scheme', lang:document.documentElement.lang
+    })
+    script.integrity = 'sha256-SBqvde6eszAbC7r/Rapmayrt8h3IkICz3sMx6GN/v8M='
+    script.async = true
+    script.crossOrigin = 'anonymous'
+    script.referrerPolicy = 'no-referrer'
+    script.src = origin + '/client.js'
+    script.onerror = fail
+    window.addEventListener('message', receive)
+    root.append(script)
+  }
+})()
+</script></section><div class="pager"><a href="/2020/08/wordpress/">← 上一篇</a><a href="/2019/04/3years/">下一篇 →</a></div></main><footer>PSTUDIO <a href="/tags/">Tags</a><a href="#">↑ Top</a></footer></body></html>
